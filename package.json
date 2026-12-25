@@ -1,0 +1,14 @@
+{
+	"name": "functional-design",
+	"version": "0.1.0",
+	"description": "One format for a functional design, and a guard that keeps how it is built out of it.",
+	"displayName": "functional-design",
+	"author": {
+		"name": "Justin Kek"
+	},
+	"license": "MIT",
+	"pi": {
+		"extensions": ["./distributions/pi/src/index.ts"],
+		"skills": ["./distributions/pi/skills"]
+	}
+}

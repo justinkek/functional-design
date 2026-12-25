@@ -1,0 +1,93 @@
+# Functional design
+
+(audience: agents)
+
+A functional design says what a person does and sees: the value to them, the flows, what can go wrong. It never says how that is built.
+
+Write it to `.functional-design/<name>.md`, one file per piece of work. The page holds three parts, in this order:
+
+```text
+## Value to Business
+## Functional Design
+## Question Log
+```
+
+It says what a person does and sees, never how it is built: no file path, no code, no function or table name.
+
+## Before writing
+
+The problem and the goal are known, and one kind of user is served. Else say what is missing and stop.
+
+## Value to Business
+
+```text
+- **AaUser:** <the goal, as what the person can do>
+	- **Pain point:** <the problem, in the person's words>
+	- **Target:** <figure to reach>
+- **For the business:** <value>. **Target:** <figure to reach>
+- **Budget:** <what the work may cost>
+- **Out of scope (proposed):** <what the work leaves out>
+```
+
+The AaUser line and its pain point come from the problem and the goal, and the value for the business follows from them. A target or a budget is the person's: with none given, write `not set`. `(proposed)` is dropped once the person confirms or corrects the line, and a later run keeps a confirmed line without the mark.
+
+## Functional Design
+
+It holds four subsections, `### Result`, `### Flow Diagram`, `### User Stories` and `### Edge Cases`.
+
+### Result
+
+What the person ends up with, shown rather than described: a text sketch in a code block with no language, a proof of concept or an example output.
+
+### Flow Diagram
+
+A `mermaid` flowchart of the person's journey, with the user and the system as lanes, then the same process as BPMN 2.0 in an `xml` block. Both show:
+
+- **Happy path** from start to end
+- **Alternative paths** (gateways) for each decision point
+- **Error paths** for each thing that can go wrong
+- **Lanes** separating the user from the system and any third parties
+
+Put the XML under a `#### BPMN 2.0 XML (paste into bpmn.io to edit)` heading. Three things are a choice of this format rather than of the standard:
+
+- Two participants, `User` and `System`, each with its own process, neither executable.
+- Every gateway exit carries its condition as its label.
+- When the diagram-interchange coordinates are awkward, leave that section out entirely and let bpmn.io lay the diagram out on import. Say so in the heading: `BPMN 2.0 XML (paste into bpmn.io to edit - auto-layout will apply)`.
+
+### User Stories
+
+```text
+- **US1** AaUser, I <can do one thing>
+```
+
+One line for each thing the person does on the flow diagram, numbered so an estimate can name it. Every user task on the diagram belongs to a story.
+
+### Edge Cases
+
+Every edge case found while working through the flows, each with what it does to the person:
+
+```text
+- **Empty form** - I submit with nothing filled in, and I see what each field still needs
+- **Two people editing** - the last save wins, and the person overwritten is told
+```
+
+Work through the flow diagram with three test design techniques, then sweep what the flows depend on:
+
+1. **Boundary value analysis** - empty inputs, maximum and minimum values, values exactly at a limit, two actions at once, slow or missing responses.
+2. **Equivalence partitioning** - every gateway branch, the undecided condition, and the outside information a gateway reads being unavailable.
+3. **State transition testing** - before the first action, never reaching the end, reaching it twice, back button, refresh, closing the page mid-flow, switching device, sending twice, autofill getting in the way.
+4. **External dependencies** - an outside service is down, a payment is rejected, an email is not delivered, an upload is too large.
+
+## Question Log
+
+| Question | Options | Decision | ADR |
+| -------- | ------- | -------- | --- |
+
+- At least two options, as a numbered list in one cell: `1. ...<br>2. ...`. With one workable approach, the other is to do nothing and accept the limit.
+- The decision names the winning number and gives a one-line reason.
+- A question the session cannot settle takes the recommended option, marked `(proposed)`, and is put to the person.
+- The ADR is written with `/decision-records:adr`. Without that plugin the cell reads `not written: no decision-records plugin`.
+
+## After writing
+
+Every user task on the diagram has a story, every gateway has an edge case, every question has its row.
