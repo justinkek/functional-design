@@ -1,0 +1,14 @@
+{
+	"name": "functional-design",
+	"description": "One format for a functional design, and a guard that keeps how it is built out of it.",
+	"owner": {
+		"name": "Justin Kek"
+	},
+	"plugins": [
+		{
+			"name": "functional-design",
+			"source": "./distributions/claude",
+			"description": "One format for a functional design, and a guard that keeps how it is built out of it."
+		}
+	]
+}

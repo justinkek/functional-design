@@ -1,0 +1,16 @@
+{
+	"name": "functional-design",
+	"interface": {
+		"displayName": "functional-design",
+		"shortDescription": "One format for a functional design, and a guard that keeps how it is built out of it."
+	},
+	"plugins": [
+		{
+			"name": "functional-design",
+			"source": {
+				"source": "local",
+				"path": "./distributions/codex"
+			}
+		}
+	]
+}
