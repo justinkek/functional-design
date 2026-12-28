@@ -1,6 +1,6 @@
 {
 	"name": "functional-design",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "One format for a functional design, and a guard that keeps how it is built out of it.",
 	"displayName": "functional-design",
 	"author": {
