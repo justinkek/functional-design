@@ -41,18 +41,18 @@ What the person ends up with, shown rather than described: a text sketch in a co
 
 ### Flow Diagram
 
-A `mermaid` flowchart of the person's journey, with the user and the system as lanes, then the same process as BPMN 2.0 in an `xml` block. Both show:
+The person's journey, once, as BPMN 2.0 in an `xml` block, with the user and the system as lanes. It shows:
 
 - **Happy path** from start to end
 - **Alternative paths** (gateways) for each decision point
 - **Error paths** for each thing that can go wrong
 - **Lanes** separating the user from the system and any third parties
 
-Put the XML under a `#### BPMN 2.0 XML (paste into bpmn.io to edit)` heading. Three things are a choice of this format rather than of the standard:
+The block stands right under the heading, and the flow is drawn nowhere else on the page. Three things are a choice of this format rather than of the standard:
 
 - Two participants, `User` and `System`, each with its own process, neither executable.
 - Every gateway exit carries its condition as its label.
-- When the diagram-interchange coordinates are awkward, leave that section out entirely and let bpmn.io lay the diagram out on import. Say so in the heading: `BPMN 2.0 XML (paste into bpmn.io to edit - auto-layout will apply)`.
+- Leave the diagram-interchange coordinates out unless the flow has been moved by hand. A page that draws BPMN lays the flow out itself.
 
 ### User Stories
 
