@@ -16,20 +16,22 @@ It says what a person does and sees, never how it is built: no file path, no cod
 
 ## Before writing
 
-The problem and the goal are known, and one kind of user is served. Else say what is missing and stop.
+The problem or the wish and the goal are known, and one kind of user is served. Else say what is missing and stop.
 
 ## Value to Business
 
 ```text
-- **AaUser:** <the goal, as what the person can do>
-	- **Pain point:** <the problem, in the person's words>
+- **Pain point:** <what it costs the person today>        or   - **Gain:** <what the person wants and cannot have today>
+	- **AaUser:** <the goal, as what the person can do>
 	- **Target:** <figure to reach>
-- **For the business:** <value>. **Target:** <figure to reach>
+- **For the business:**
+	- <value>
+	- **Target:** <figure to reach>
 - **Budget:** <what the work may cost>
 - **Out of scope (proposed):** <what the work leaves out>
 ```
 
-The AaUser line and its pain point come from the problem and the goal, and the value for the business follows from them. A target or a budget is the person's: with none given, write `not set`. `(proposed)` is dropped once the person confirms or corrects the line, and a later run keeps a confirmed line without the mark.
+The reason stands first, then the story, then the target. Write `Pain point` for something that costs the person today and `Gain` for something new the person wants: never invent a pain for it. With both a pain and a gain, write one line for each, the pain first, with the `AaUser` and `Target` lines under the last of them. The first line comes from the problem or the wish, the story from the goal, and the value for the business follows from them. A page that has its pain point under the `AaUser` line is read as it is. A target or a budget is the person's: with none given, write `not set`. `(proposed)` is dropped once the person confirms or corrects the line, and a later run keeps a confirmed line without the mark.
 
 ## Functional Design
 

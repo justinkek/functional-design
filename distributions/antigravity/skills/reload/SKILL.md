@@ -5,7 +5,7 @@ description: Print what functional-design puts into a session at its start, when
 
 # Reloading functional-design
 
-Rendered from functional-design 0.2.1. Say that version when asked which one
+Rendered from functional-design 0.3.0. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
