@@ -16,28 +16,26 @@ It says what a person does and sees, never how it is built: no file path, no cod
 
 ## Before writing
 
-The problem and the goal are known, and one kind of user is served. Else say what is missing and stop.
+The problem or the wish and the goal are known, and one kind of user is served. Else say what is missing and stop.
 
 ## Value to Business
 
 ```text
-- **AaUser:** <the goal, as what the person can do>
-	- **Pain point:** <the problem, in the person's words>
+- **Pain point:** <what it costs the person today>        or   - **Gain:** <what the person wants and cannot have today>
+	- **AaUser:** <the goal, as what the person can do>
 	- **Target:** <figure to reach>
-- **For the business:** <value>. **Target:** <figure to reach>
+- **For the business:**
+	- <value>
+	- **Target:** <figure to reach>
 - **Budget:** <what the work may cost>
 - **Out of scope (proposed):** <what the work leaves out>
 ```
 
-The AaUser line and its pain point come from the problem and the goal, and the value for the business follows from them. A target or a budget is the person's: with none given, write `not set`. `(proposed)` is dropped once the person confirms or corrects the line, and a later run keeps a confirmed line without the mark.
+The reason stands first, then the story, then the target. Write `Pain point` for something that costs the person today and `Gain` for something new the person wants: never invent a pain for it. With both a pain and a gain, write one line for each, the pain first, with the `AaUser` and `Target` lines under the last of them. The first line comes from the problem or the wish, the story from the goal, and the value for the business follows from them. A page that has its pain point under the `AaUser` line is read as it is. A target or a budget is the person's: with none given, write `not set`. `(proposed)` is dropped once the person confirms or corrects the line, and a later run keeps a confirmed line without the mark.
 
 ## Functional Design
 
-It holds four subsections, `### Result`, `### Flow Diagram`, `### User Stories` and `### Edge Cases`.
-
-### Result
-
-What the person ends up with, shown rather than described: a text sketch in a code block with no language, a proof of concept or an example output.
+It holds three subsections, in this order: `### Flow Diagram`, `### User Stories` and `### What it will look like`. A page that has `### Result` and `### Edge Cases` is read as it is.
 
 ### Flow Diagram
 
@@ -57,19 +55,16 @@ The block stands right under the heading, and the flow is drawn nowhere else on 
 ### User Stories
 
 ```text
-- **US1** AaUser, I <can do one thing>
+- **US1** AaUser, I can <do one thing>
+	- **Edge cases**
+		- AaUser, <what happens>: <what I see>
 ```
 
 One line for each thing the person does on the flow diagram, numbered so an estimate can name it. Every user task on the diagram belongs to a story.
 
-### Edge Cases
+### Edge cases
 
-Every edge case found while working through the flows, each with what it does to the person:
-
-```text
-- **Empty form** - I submit with nothing filled in, and I see what each field still needs
-- **Two people editing** - the last save wins, and the person overwritten is told
-```
+Every edge case found while working through the flows is nested under the story it belongs to, with what it does to the person. An edge case that touches several stories stands under the first of them, and is written once. A story with none has no `Edge cases` line, and the page keeps no list of edge cases of its own.
 
 Work through the flow diagram with three test design techniques, then sweep what the flows depend on:
 
@@ -77,6 +72,10 @@ Work through the flow diagram with three test design techniques, then sweep what
 2. **Equivalence partitioning** - every gateway branch, the undecided condition, and the outside information a gateway reads being unavailable.
 3. **State transition testing** - before the first action, never reaching the end, reaching it twice, back button, refresh, closing the page mid-flow, switching device, sending twice, autofill getting in the way.
 4. **External dependencies** - an outside service is down, a payment is rejected, an email is not delivered, an upload is too large.
+
+### What it will look like
+
+What the person ends up with, shown rather than described: a text sketch in a code block with no language, a proof of concept or an example output.
 
 ## Question Log
 
@@ -90,4 +89,4 @@ Work through the flow diagram with three test design techniques, then sweep what
 
 ## After writing
 
-Every user task on the diagram has a story, every gateway has an edge case, every question has its row.
+Every user task on the diagram has a story, every gateway has an edge case under a story, no separate list of edge cases is left, every question has its row.

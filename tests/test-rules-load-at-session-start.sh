@@ -42,6 +42,37 @@ printf '%s' "$printed" | grep --quiet --fixed-strings '{functional-page}'
 [ "$?" = "1" ]
 assert "the placeholder is filled in" "$?" "the placeholder reached the session unfilled"
 
+printf "\nTest group: the reason comes before the story\n"
+
+# Pain point and Gain stand above AaUser, and each target is a line of its own.
+value="$(awk '/^## Value to Business/ {on = 1; next} /^## / {on = 0} on' "$RULES/functional-page.md")"
+line_of() { printf '%s\n' "$value" | grep --line-number --extended-regexp -- "$1" | head -n 1 | cut -d: -f1; }
+reason="$(line_of '^- \*\*Pain point:\*\*')"
+gain="$(line_of '\*\*Gain:\*\*')"
+story="$(line_of $'^\t- \\*\\*AaUser:\\*\\*')"
+target="$(line_of $'^\t- \\*\\*Target:\\*\\*')"
+
+[ -n "$reason" ] && [ -n "$gain" ] && [ -n "$story" ] && [ "$reason" -lt "$story" ] && [ "$gain" -lt "$story" ]
+assert "Pain point and Gain stand above AaUser" "$?" "the reason is on line '$reason', the story on '$story'"
+
+[ -n "$target" ] && [ "$story" -lt "$target" ]
+assert "the target stands under the story, on a line of its own" "$?" "no Target line of its own under the story"
+
+[ "$(printf '%s\n' "$value" | grep --count --extended-regexp $'^\t- \\*\\*Target:\\*\\*')" = "2" ]
+assert "and so does the business's target" "$?" "the business's target shares a line"
+
+printf "\nTest group: the functional design holds three parts\n"
+
+parts="$(awk '/^## Functional Design/ {on = 1; next} /^## / {on = 0} on && /^### / && !/^### Edge cases/' "$RULES/functional-page.md" | paste -sd '|' -)"
+[ "$parts" = "### Flow Diagram|### User Stories|### What it will look like" ]
+assert "the flow comes first and the sketch last" "$?" "the parts read '$parts'"
+
+grep --quiet --extended-regexp $'^\t- \\*\\*Edge cases\\*\\*' "$RULES/functional-page.md"
+assert "edge cases are nested under a story" "$?" "no Edge cases line under the story"
+
+grep --quiet --fixed-strings "stands under the first of them, and is written once" "$RULES/functional-page.md"
+assert "and one shared by stories is written once" "$?" "no rule for an edge case that touches several stories"
+
 printf "\nTest group: no rules file, no output\n"
 
 mkdir -p "$TMPDIR/hooks"
